@@ -43,6 +43,13 @@ res.send(createduser);
 })
 
 
+app.post('/logouot',function(req,res){
+res.cookie("token","");
+res.redirect("/")
+})
+
+app.post('/login',function(req,res)=)
+
 
 
 app.listen((3000),function(){
