@@ -38,7 +38,7 @@ let createduser = await usermodel.create({
 });
 const token=jwt.sign({email},"shhhhhhhh");
 res.cookie("token",token);
-res.send(createduser);
+res.send("welcome");
 
 })
 
@@ -48,7 +48,28 @@ res.cookie("token","");
 res.redirect("/")
 })
 
-app.post('/login',function(req,res)=)
+app.get('/login',function(req,res){
+    res.render("login");
+})
+
+app.post("/login",async function(req,res){
+    const {email,password}=req.body;
+   
+    const user=await usermodel.findOne({email})
+        
+    
+    
+if (!user) return res.redirect('/login');
+const result= await bcrypt.compare(password,user.password) ;
+if(result){
+   let token= jwt.sign({email:user.email},"shhhhhhhh");
+    res.cookie("token",token);
+    res.render("welcome")
+
+}
+else res.send("somehting went wrong")
+   
+})
 
 
 
