@@ -7,6 +7,24 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body>
-  <div class="w-full h-screen bg-zinc-900"></div> 
+  <div class="w-full h-screen bg-zinc-900">
+    <h2 class="text-white text-3xl">create user</h2>
+<form action="/create" method="Post">
+<input class="bg-white text-black px-3 py-2 rounded" type="text" placeholder="enter username" name="username">
+
+<input class=" rounded-md bg-white text-black px-3 py-2" type="email" placeholder="enter email" name="email">
+
+<input class="bg-white text-black px-3 py-2 rounded " type="password" placeholder="enter password" name="password">
+
+<input class="bg-white text-black px-3 py-2 rounded border-zinc-800" type="number" placeholder="enter age" name="age" >
+
+<button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md">
+    create user
+</button>
+</form>
+
+
+
+  </div> 
 </body>
 </html>
