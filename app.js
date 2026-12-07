@@ -1,5 +1,9 @@
 const express=require('express');
 const app=express();
+const bcrypt=require('bcrypt');
+
+const jwt=require("jsonwebtoken");
+
 
 const usermodel=require('./models/user')
 const path=require('path');
@@ -10,6 +14,32 @@ app.set('view engine' ,"ejs")
 
 app.get("/",function(req,res){
 res.render("index")
+})
+
+
+app.post("/create",async function(req,res){
+
+const {username,email,password,age}=req.body;
+// bcrypt.hash(password, 10, async function(err, hash) {
+//     let createduser = await usermodel.create({
+//         username,
+//         email,
+//         age,
+//         password: hash
+//     });
+// });
+let newpass = await bcrypt.hash(password, 10);
+
+let createduser = await usermodel.create({
+    username,
+    email,
+    age,
+    password: newpass
+});
+const token=jwt.sign({email},"shhhhhhhh");
+res.cookie("token",token);
+res.send(createduser);
+
 })
 
 
